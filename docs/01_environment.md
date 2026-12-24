@@ -10,7 +10,7 @@
 |---|---|---|
 | 机器 | 自有 MetaX C600 单机（独立使用） | 已核实 |
 | 目标 GPU | **16 × MetaX C600-A**（每卡 73728 MiB / 72GiB） | 已核实 |
-| 软件栈 | 容器内 MACA 3.10.0.15；Python 3.12.11；torch 2.10.0+metax3.10.0.4.exp；vLLM 0.27.1.dev6；vLLM-metax 0.27.0+step5...d20261202 | 已核实 |
+| 软件栈 | 容器内 MACA 3.10.0.15；Python 3.12.11；torch 2.10.0+metax3.10.0.4.exp；vLLM 0.27.1.dev6；vLLM-metax 0.27.0 (d20261202) | 已核实 |
 | 镜像 digest | `sha256:e77ed58d4e9af610906f4e1e036ab40ecf1173aa270c84a15ff5cf6c9f1eb230`（镜像仓库地址不公开） | 已核实 |
 | 容器名 | `c600-anatomy`（`scripts/start_container.sh`） | 已跑通 |
 | 权重根目录 | `$MODEL_ROOT`（本地定义，不入库） | 待确认 |
@@ -18,7 +18,7 @@
 | 目标模型 | **DeepSeek-V4.1-Flash-1214**（`DeepseekV41ForCausalLM`，40 层 / hidden 5120 / 384 experts top-6 / 1M 上下文；备选 1017 / V4-Flash-Base） | 权重已在实机核实 |
 | 权重路径 | `$MODEL_ROOT/DeepSeek/DeepSeek-V4.1-Flash-1214/`（476G，48 shards） | 已核实 |
 | 权重精度 | 原生 MXFP4 experts + FP8 其余层（~511GB，48 shards） | 公开口径，待 `config.json` 核实 |
-| 运行框架 | vLLM-metax 0.27.0-step5...d20261202（**仅见 DeepseekV4ForCausalLM，未见 V41 支持**） | 已核实（阻塞点） |
+| 运行框架 | vLLM-metax 0.27.0 (d20261202)（**仅见 DeepseekV4ForCausalLM，未见 V41 支持**） | 已核实（阻塞点） |
 
 ## 2. 环境采集流程
 
@@ -91,10 +91,18 @@ python scripts/remote_sync.py exec --cmd "docker exec -it -w <workspace>/c600-in
 
 - 实机 GPU：16 × MetaX C600-A，72GiB/卡。
 - 容器内 CPU/内存：255 核 / 2.2TiB；`torch.cuda.is_available()=True`，device_count=16，device_name=`MetaX C600-A`。
-- 容器软件：MACA 3.10.0.15、torch 2.10.0+metax3.10.0.4.exp、vLLM 0.27.1.dev6、vLLM-metax 0.27.0+step5...d20261202、triton 3.6.0+metax、tilelang 0.1.12+maca、mcoplib 0.4.16。
+- 容器软件：MACA 3.10.0.15、torch 2.10.0+metax3.10.0.4.exp、vLLM 0.27.1.dev6、vLLM-metax 0.27.0 (d20261202)、triton 3.6.0+metax、tilelang 0.1.12+maca、mcoplib 0.4.16。
 - 权重：`$MODEL_ROOT/DeepSeek/DeepSeek-V4.1-Flash-1214/`（476G / 48 shards）；`config.json` 架构 `DeepseekV41ForCausalLM`，`model_type=deepseek_v41`，FP8 block 32×32 + `expert_dtype=fp4`；40 层 / hidden 5120 / 384 routed experts (top-6 + 1 shared) / 1M 上下文 / nextn=3 / 多模态 vision。
 - **阻塞**：镜像 vLLM-metax 为 2026-12-02 构建，注册表与源码中只有 `DeepseekV4ForCausalLM`，无 `DeepseekV41ForCausalLM`；V4.1 模型加载不可用。
 - 容器启动修正：镜像 Entrypoint 为 `["/bin/bash","-c"]`，需用 `--entrypoint /bin/bash ... -c "sleep infinity"` 启动常驻容器（脚本已修复）。
 - 原始 `env_report` 输出保存在本地私有目录，不入库。
-- 镜像拉取：15.2GB，约 9MB/s，耗时 30+ 分钟；下次请提前拉取候选新镜像（0.33.0 系列 step5-rc4，2026-12-24 构建，约 16.5GB）。
+- 镜像拉取：15.2GB，约 9MB/s，耗时 30+ 分钟；下次请提前拉取候选新镜像（0.33.0 系列 rc4 构建，2026-12-24 构建，约 16.5GB）。
 - 备注：容器内 `git` 因属主不同报 dubious ownership，可用 `git config --global --add safe.directory <repo>` 或宿主机属主运行。
+
+
+## 7. 2026-12-24 夜间机时更新（0.33.0 镜像）
+
+- 新镜像（0.33.0 系列，2026-12-24 构建；manifest `sha256:7db72826c9ce...`，image id `sha256:03fd03fe2f10...`）已验证支持 `DeepseekV41ForCausalLM`（`vllm/models/deepseek_v41` + `vllm_metax/models/deepseek_v41`）；`vllm_metax 0.33.0+gbd6de0.d20261223`。
+- 需要 `VLLM_METAX_SUPPORTS_FP8=1` 才能通过 FP8 量化的 device capability 检查（C600-A 报告 capability 8.6；镜像默认阈值为 >=8.9）。
+- `DeepSeek-V4.1-Flash-1214`（475.25 GiB / 48 shards）在 8 个空闲逻辑卡上 TP8 加载：shards 100% 于 2m12s 完成，之后权重后处理 >46 分钟无新日志/未 ready（worker PSS 约 59.7GiB/进程，GPU 显存停在 ~40.68GiB/卡）；终止。详见 `experiments/002_night_v41_load_blocker.md`。
+- 该时段节点上存在其他任务占用 GPU（20:10 占 8 逻辑卡，21:00 占满 16 卡，均为 `sglang::schedul`），本任务未触碰；安装包和容器环境采集成功（`docs/env/20261224_2_env.txt` 本地私有，不入库）。

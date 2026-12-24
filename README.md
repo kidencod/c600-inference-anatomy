@@ -91,7 +91,8 @@ c600-inference-anatomy/
 
 > 尚未上机，暂无结果。上机后每项结论必须附：日期、commit、硬件/环境、case、口径（no-prof / prof）、原始数据路径。
 
-- 2026-12-24：首次上机完成 G0 环境采集（16×C600-A，72GiB/卡；vLLM-metax 0.27.0-step5 / MACA 3.10.0.15）。**当前阻塞**：镜像仅支持 `DeepseekV4ForCausalLM`，不支持 `DeepseekV41ForCausalLM`，V4.1 模型尚未加载；详见 [experiments/001_env_g0.md](experiments/001_env_g0.md)。
+- 2026-12-24：首次上机完成 G0 环境采集（16×C600-A，72GiB/卡；vLLM-metax 0.27.0 / MACA 3.10.0.15）。**当前阻塞**：镜像仅支持 `DeepseekV4ForCausalLM`，不支持 `DeepseekV41ForCausalLM`，V4.1 模型尚未加载；详见 [experiments/001_env_g0.md](experiments/001_env_g0.md)。
+- 2026-12-24 晚：换用 0.33.0 镜像（已验证支持 `DeepseekV41ForCausalLM`）后，V4.1-Flash-1214 在 TP8 空闲卡上加载 shards 100% 后卡在权重后处理 46 分钟未 ready；同期 8–16 卡被其他任务占用；无性能数字。详见 [experiments/002_night_v41_load_blocker.md](experiments/002_night_v41_load_blocker.md)。
 
 ## 模型选择（摘要）
 
