@@ -260,7 +260,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--key", default=DEFAULT_KEY)
     ap.add_argument("--auth", choices=["auto", "key", "password"], default="auto")
     ap.add_argument("--connect-timeout", type=float, default=10.0)
-    sub = ap.add_subparsers(dest="cmd", required=True)
+    sub = ap.add_subparsers(dest="action", required=True)
 
     p = sub.add_parser("check", help="connect and print basic remote info")
     p.add_argument("--timeout", type=float, default=60)
@@ -294,7 +294,7 @@ def main(argv: list[str] | None = None) -> int:
 
     args = ap.parse_args(argv)
 
-    if args.cmd == "wait":
+    if args.action == "wait":
         deadline = time.time() + args.seconds
         last = None
         while time.time() < deadline:
@@ -305,7 +305,7 @@ def main(argv: list[str] | None = None) -> int:
                 last = e
                 time.sleep(args.interval)
         raise SystemExit(f"wait failed: {last}")
-    if args.cmd == "pull-dir":
+    if args.action == "pull-dir":
         conn = connect(args)
         try:
             n = _pull_remote_dir(conn, args.remote, args.local, args.exclude)
@@ -316,20 +316,20 @@ def main(argv: list[str] | None = None) -> int:
 
     conn = connect(args)
     try:
-        if args.cmd == "check":
+        if args.action == "check":
             rc = _run_bash(conn, "hostname; id; uname -a; date -Is; command -v docker && docker --version; command -v mx-smi && mx-smi 2>&1 | head -30", timeout=args.timeout)
             return rc
-        if args.cmd == "exec":
+        if args.action == "exec":
             return _run_bash(conn, args.cmd, timeout=args.timeout)
-        if args.cmd == "put":
+        if args.action == "put":
             _put(conn, args.local, args.remote)
             print(f"[remote] put {args.local} -> {args.remote}")
             return 0
-        if args.cmd == "get":
+        if args.action == "get":
             _get(conn, args.remote, args.local)
             print(f"[remote] get {args.remote} -> {args.local}")
             return 0
-        if args.cmd == "install-key":
+        if args.action == "install-key":
             pub = Path(os.path.expanduser(args.pub)).read_text(encoding="utf-8").strip()
             if not pub:
                 raise SystemExit(f"empty pubkey: {args.pub}")
@@ -340,7 +340,7 @@ def main(argv: list[str] | None = None) -> int:
                 f'(printf "%s\\n" {shlex.quote(pub)} >> "$HOME/.ssh/authorized_keys" && echo KEY_INSTALLED))'
             )
             return _run_bash(conn, cmd, timeout=60)
-        if args.cmd == "push-repo":
+        if args.action == "push-repo":
             fd, tmp = tempfile.mkstemp(prefix="c600_repo_", suffix=".tar.gz")
             os.close(fd)
             try:
@@ -364,7 +364,7 @@ def main(argv: list[str] | None = None) -> int:
                     os.remove(tmp)
                 except OSError:
                     pass
-        raise SystemExit(f"unknown command {args.cmd}")
+        raise SystemExit(f"unknown action {args.action}")
     finally:
         conn.close()
 
