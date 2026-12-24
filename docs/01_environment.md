@@ -2,23 +2,23 @@
 
 > 每次上机/换镜像后更新本页。所有字段必须有实机证据（命令 + 输出）。
 > 公开记录只写脱敏事实（不写主机/IP/账号/内部镜像地址/私有路径）；原始输出保留在本地，不入库。
-> 最近更新：2026-12-24（准备阶段）
+> 最近更新：2026-12-24 上机实测（脱敏版）
 
 ## 1. 已知信息（待上机核实）
 
 | 字段 | 值 | 状态 |
 |---|---|---|
-| 机器 | 自有 MetaX C600 单机（独立使用） | 已知 |
-| 目标 GPU | 预期 8 板 / 16 逻辑卡（每逻辑卡 72GB） | 待 `mx-smi` 核实 |
-| 软件栈 | MXMACA + vLLM-metax 0.27.0（MACA / PyTorch 2.10 / Python 3.12） | 待核实 |
-| 镜像 digest | TBD（本地记录，不公开；公开只写脱敏标识） | 待确认 |
-| 容器名 | `c600-anatomy`（`scripts/start_container.sh`） | 约定 |
+| 机器 | 自有 MetaX C600 单机（独立使用） | 已核实 |
+| 目标 GPU | **16 × MetaX C600-A**（每卡 73728 MiB / 72GiB） | 已核实 |
+| 软件栈 | 容器内 MACA 3.10.0.15；Python 3.12.11；torch 2.10.0+metax3.10.0.4.exp；vLLM 0.27.1.dev6；vLLM-metax 0.27.0+step5...d20261202 | 已核实 |
+| 镜像 digest | `sha256:e77ed58d4e9af610906f4e1e036ab40ecf1173aa270c84a15ff5cf6c9f1eb230`（镜像仓库地址不公开） | 已核实 |
+| 容器名 | `c600-anatomy`（`scripts/start_container.sh`） | 已跑通 |
 | 权重根目录 | `$MODEL_ROOT`（本地定义，不入库） | 待确认 |
 | 仓库 commit | 上机时填写 `git rev-parse HEAD` | TBD |
-| 目标模型 | **DeepSeek-V4.1-Flash-1214**（备选 1017 / FP8 变体） | 已建议，待权重核实 |
-| 权重路径 | `$MODEL_ROOT/deepseek-ai/DeepSeek-V4.1-Flash-1214/` | 待核实 |
+| 目标模型 | **DeepSeek-V4.1-Flash-1214**（`DeepseekV41ForCausalLM`，40 层 / hidden 5120 / 384 experts top-6 / 1M 上下文；备选 1017 / V4-Flash-Base） | 权重已在实机核实 |
+| 权重路径 | `$MODEL_ROOT/DeepSeek/DeepSeek-V4.1-Flash-1214/`（476G，48 shards） | 已核实 |
 | 权重精度 | 原生 MXFP4 experts + FP8 其余层（~511GB，48 shards） | 公开口径，待 `config.json` 核实 |
-| 运行框架 | vLLM-metax（`DeepseekV4ForCausalLM` / MXFP4 MoE 路径） | 待 import 核实 |
+| 运行框架 | vLLM-metax 0.27.0-step5...d20261202（**仅见 DeepseekV4ForCausalLM，未见 V41 支持**） | 已核实（阻塞点） |
 
 ## 2. 环境采集流程
 
@@ -85,3 +85,16 @@ python scripts/remote_sync.py exec --cmd "docker exec -it -w <workspace>/c600-in
 4. 支持哪些并行/特性：TP/EP/DP/PP、DSA sparse attention backend、chunked prefill、prefix cache、Graph、MTP？对应 env 是什么？
 5. mcProfiler/mcTracer 的调用方式与在 vLLM 中抓 trace 的方式？
 6. 模型目录只读挂载是否影响加载？
+
+
+## 6. 2026-12-24 首次上机实测记录
+
+- 实机 GPU：16 × MetaX C600-A，72GiB/卡。
+- 容器内 CPU/内存：255 核 / 2.2TiB；`torch.cuda.is_available()=True`，device_count=16，device_name=`MetaX C600-A`。
+- 容器软件：MACA 3.10.0.15、torch 2.10.0+metax3.10.0.4.exp、vLLM 0.27.1.dev6、vLLM-metax 0.27.0+step5...d20261202、triton 3.6.0+metax、tilelang 0.1.12+maca、mcoplib 0.4.16。
+- 权重：`$MODEL_ROOT/DeepSeek/DeepSeek-V4.1-Flash-1214/`（476G / 48 shards）；`config.json` 架构 `DeepseekV41ForCausalLM`，`model_type=deepseek_v41`，FP8 block 32×32 + `expert_dtype=fp4`；40 层 / hidden 5120 / 384 routed experts (top-6 + 1 shared) / 1M 上下文 / nextn=3 / 多模态 vision。
+- **阻塞**：镜像 vLLM-metax 为 2026-12-02 构建，注册表与源码中只有 `DeepseekV4ForCausalLM`，无 `DeepseekV41ForCausalLM`；V4.1 模型加载不可用。
+- 容器启动修正：镜像 Entrypoint 为 `["/bin/bash","-c"]`，需用 `--entrypoint /bin/bash ... -c "sleep infinity"` 启动常驻容器（脚本已修复）。
+- 原始 `env_report` 输出保存在本地私有目录，不入库。
+- 镜像拉取：15.2GB，约 9MB/s，耗时 30+ 分钟；下次请提前拉取候选新镜像（0.33.0 系列 step5-rc4，2026-12-24 构建，约 16.5GB）。
+- 备注：容器内 `git` 因属主不同报 dubious ownership，可用 `git config --global --add safe.directory <repo>` 或宿主机属主运行。

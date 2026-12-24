@@ -22,9 +22,9 @@
 | 8 板合计（参考） | 1152GB / 28.8 TB/s / FP8 ~6.98 PFLOPS / BF16 ~3.49 PFLOPS |
 | 软件栈 | MXMACA + vLLM-metax 0.27.0（MACA / PyTorch 2.10 / Python 3.12）；镜像 tag/digest 记录在本地，不公开 |
 | 容器 | `c600-anatomy`（`sleep infinity` 常驻，实验用 `docker exec`） |
-| 目标模型 | **DeepSeek-V4.1-Flash-1214**（备选同架构 1017） |
+| 目标模型 | **DeepSeek-V4.1-Flash-1214**（`DeepseekV41ForCausalLM`；备选同架构 1017；镜像已支持 `DeepseekV4ForCausalLM` 的 V4-Flash-Base 可作 P2 备选） |
 | 权重精度 | 官方原生：**MXFP4 routed experts + FP8 其余层**，约 511GB / 48 safetensors shards |
-| 权重路径 | `$MODEL_ROOT/deepseek-ai/DeepSeek-V4.1-Flash-1214/`（`MODEL_ROOT` 为本地权重目录，不写进仓库） |
+| 权重路径 | `$MODEL_ROOT/DeepSeek/DeepSeek-V4.1-Flash-1214/`（`MODEL_ROOT` 为本地权重目录，不写进仓库） |
 | 运行框架 | 镜像内 vLLM-metax（`DeepseekV4ForCausalLM` / MXFP4 MoE 路径；实测为准） |
 
 ## 计划路线
@@ -32,7 +32,7 @@
 | 阶段 | 内容 | 状态 |
 |---|---|---|
 | P0 | 仓库、计划、环境记录模板、上机脚本准备 | ✅ 2026-12-24 |
-| P1 | 上机 + G0 环境确认（SSH、docker 容器、镜像 digest、MACA/驱动、GPU 数量、模型权重、import 路径） | 待开始 |
+| P1 | 上机 + G0 环境确认 | ✅ 2026-12-24（环境已采集；V4.1 加载被镜像 0.27.0 架构支持阻塞，见 `experiments/001_env_g0.md`） |
 | P2 | `c600-perf-atlas`：带宽 / GEMM / attention / MoE / MCCL / launch 微基准 + 实测 roofline | 待开始 |
 | P3 | `DeepSeek-V4.1-Flash anatomy`：端到端基线、瓶颈归因、配置扫描 | 待开始 |
 | P4 | 算子向尝试（若 P3 发现明确瓶颈）：TileLang / mcTriton kernel，对比 mcOpLib，尝试上游 | 条件触发 |
@@ -91,7 +91,7 @@ c600-inference-anatomy/
 
 > 尚未上机，暂无结果。上机后每项结论必须附：日期、commit、硬件/环境、case、口径（no-prof / prof）、原始数据路径。
 
-_（待补充）_
+- 2026-12-24：首次上机完成 G0 环境采集（16×C600-A，72GiB/卡；vLLM-metax 0.27.0-step5 / MACA 3.10.0.15）。**当前阻塞**：镜像仅支持 `DeepseekV4ForCausalLM`，不支持 `DeepseekV41ForCausalLM`，V4.1 模型尚未加载；详见 [experiments/001_env_g0.md](experiments/001_env_g0.md)。
 
 ## 模型选择（摘要）
 
