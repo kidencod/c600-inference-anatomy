@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+.env
+.ipynb_checkpoints/
+*.egg-info/
+
+# Large / generated artifacts (keep summaries, not raw data)
+results/raw/
+results/**/*.jsonl
+docs/env/*.txt
+private/
+profiles/
+traces/
+*.nsys-rep
+*.sqlite
+*.db
+*.log
+*.tmp
+
+# Secrets / local files
+.env
+*.key
+*.pem
+.DS_Store
+Thumbs.db
