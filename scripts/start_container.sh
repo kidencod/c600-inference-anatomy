@@ -34,7 +34,8 @@ docker run -d --name "$NAME" \
   -v "$WORK_ROOT:$WORK_ROOT" \
   -v "$MODEL_ROOT:$MODEL_ROOT:$MODEL_MODE" \
   -w "$REPO_DIR" \
-  "$IMAGE" sleep infinity
+  --entrypoint /bin/bash \
+  "$IMAGE" -c "sleep infinity"
 
 docker ps --filter "name=^/${NAME}$" --format 'table {{.Names}}\t{{.Status}}\t{{.Image}}'
 docker exec "$NAME" bash -lc "cd '$REPO_DIR' && pwd && git rev-parse --short HEAD 2>/dev/null || true"
