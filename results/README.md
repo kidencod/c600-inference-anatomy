@@ -2,6 +2,9 @@
 
 - `atlas/`：微基准结果（汇总 CSV/JSON + 图）
 - `deepseek/`：端到端性能结果（汇总）
+  - `v2lite_tp1_summary.json`（实验 004，DeepSeek-V2-Lite-Chat TP1 no-prof 基线）
+  - `v2lite_profile_summary.json` / `v2lite_profile_top25_kernels.csv`（实验 004，prefill 主导 torch trace 的 kernel 分类汇总）
+  - `v2lite_profile_decode_summary.json` / `v2lite_profile_decode_top15_kernels.csv`（实验 004，decode 主导 trace 汇总）
 - 原始大文件（profiler trace、原始逐请求日志）不入库，放服务器或 `results/raw/`（gitignored）
 
 每个结果文件需自描述：实验编号、日期、commit、镜像 digest、case、重复次数、口径（no-prof/prof）。

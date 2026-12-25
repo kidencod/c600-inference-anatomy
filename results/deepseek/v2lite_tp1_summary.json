@@ -1,0 +1,100 @@
+{
+  "experiment": "004",
+  "date": "2026-12-25",
+  "gpu": "1x MetaX C600-A (TP1)",
+  "model": "DeepSeek-V2-Lite-Chat (BF16, 29.26 GiB, 4 shards)",
+  "server": "vLLM 0.33.0, vllm_metax 0.33.0+gbd6de0.d20261223; max-model-len=32768, gpu-memory-utilization=0.85; TRITON unquantized MoE; FLASH_ATTN MLA prefill; CUDA graphs",
+  "startup": {
+    "weights_load_s_cold_gpfs": 198.07,
+    "model_memory_gib": 29.32,
+    "kv_cache_tokens": 1032000,
+    "max_concurrency_at_32768_tokens": 31.49
+  },
+  "no_prof": {
+    "smoke_i64_o16_c1": {
+      "ok": 1,
+      "ttft_ms": 44.2,
+      "tpot_ms": 9.27,
+      "wall_s": 0.186,
+      "out_tok_s": 86.1
+    },
+    "concurrency_scan": {
+      "input_len": 128,
+      "output_len": 64,
+      "cases": {
+        "c1": {
+          "ok": 8,
+          "ttft_ms": 31.3,
+          "tpot_ms": 9.14,
+          "out_tok_s": 105.2,
+          "wall_s": 4.87
+        },
+        "c2": {
+          "ok": 8,
+          "ttft_ms": 38.9,
+          "tpot_ms": 12.05,
+          "out_tok_s": 159.3,
+          "wall_s": 3.21
+        },
+        "c4": {
+          "ok": 8,
+          "ttft_ms": 52.0,
+          "tpot_ms": 15.63,
+          "out_tok_s": 247.2,
+          "wall_s": 2.07
+        },
+        "c8": {
+          "ok": 16,
+          "ttft_ms": 74.7,
+          "tpot_ms": 20.74,
+          "out_tok_s": 366.9,
+          "wall_s": 2.79
+        },
+        "c16": {
+          "ok": 32,
+          "ttft_ms": 112.9,
+          "tpot_ms": 27.06,
+          "out_tok_s": 559.4,
+          "wall_s": 3.66
+        }
+      }
+    },
+    "context_scan": {
+      "concurrency": 1,
+      "output_len": 16,
+      "requests": 3,
+      "cases": {
+        "i512": {
+          "ok": 3,
+          "ttft_ms": 38.1,
+          "tpot_ms": 9.21,
+          "out_tok_s": 87.7
+        },
+        "i2048": {
+          "ok": 3,
+          "ttft_ms": 88.0,
+          "tpot_ms": 9.4,
+          "out_tok_s": 64.0
+        },
+        "i8192": {
+          "ok": 3,
+          "ttft_ms": 397.6,
+          "tpot_ms": 9.78,
+          "out_tok_s": 25.6
+        },
+        "i16000": {
+          "ok": 3,
+          "ttft_ms": 689.0,
+          "tpot_ms": 10.17,
+          "out_tok_s": 16.1
+        },
+        "i32000": {
+          "ok": 3,
+          "ttft_ms": 2022.6,
+          "tpot_ms": 10.9,
+          "out_tok_s": 6.4
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "model": "DeepSeek-V2-Lite-Chat",
+  "framework": "vLLM 0.33.0 (MetaX plugin 0.33.0+gbd6de0.d20261223)",
+  "gpu": "1x MetaX C600-A (TP1)",
+  "request": "input_len=2048, output_len=16, concurrency=1",
+  "profiler": "torch profiler via vLLM /start_profile (diagnostic only, profiler overhead present)",
+  "kernel_events": 10938,
+  "total_kernel_ms": 225.97,
+  "categories_ms": {
+    "MoE grouped GEMM": 93.01,
+    "dense GEMM/GEMV": 67.05,
+    "attention (MLA/Flash)": 20.68,
+    "elementwise/fused": 19.85,
+    "MoE routing/align/sum": 12.67,
+    "RMSNorm": 7.97,
+    "other": 4.74
+  },
+  "categories_pct": {
+    "MoE grouped GEMM": 41.2,
+    "dense GEMM/GEMV": 29.7,
+    "attention (MLA/Flash)": 9.2,
+    "elementwise/fused": 8.8,
+    "MoE routing/align/sum": 5.6,
+    "RMSNorm": 3.5,
+    "other": 2.1
+  },
+  "top_kernels": [
+    [
+      "void mctlass::Kernel<mctlass::gemm::kernel::MacaGemmMoe<mctlass::gemm::threadblock::MacaMoeMmaMultistage<mctlass::gemm::GemmShape<128, 128, 128>, mctlass::gemm::GemmShape<32, 128, 128>, __maca_bfloat16, mctlass::layout::RowMajor, __maca_bfloat16, mctlass::layout::ColumnMajor, int, mctlass::layout::RowMajor, 1, 1, false, false, false, mctlassex::arch::Xc15, false, bool>, mctlass::epilogue::threadblock::MacaMoeGemmEpilogueDirectStore<mctlass::gemm::GemmShape<128, 128, 128>, __maca_bfloat16, mctlass::layout::RowMajor, __maca_bfloat16, mctlass::layout::ColumnMajor, 1, mctlass::epilogue::thread::MacaLinearCombinationMoe<float, 2, float, __maca_bfloat16, (mctlass::epilogue::thread::ScaleType::ScaleBiasKind)11, false, (mctlass::FloatRoundStyle)2>, __maca_bfloat16, mctlass::layout::RowMajor, int, 1, 1, false, false, false, mctlassex::arch::Xc15, bool>, mctlass::gemm::threadblock::GemmBatchedIdentityThreadblockSwizzle, bool> >(mctlass::gemm::kernel::MacaGemmMoe<mctlass::gemm::threadblock::MacaMoeMmaMultistage<mctlass::gemm::GemmShape<128, 128, 128>, mctlass::gemm::GemmShape<32, 128, 128>, __maca_bfloat16, mctlass::layout::RowMajor, __maca_bfloat16, mctlass::layout::ColumnMajor, int, mctlass::layout::RowMajor, 1, 1, false, false, false, mctlassex::arch::Xc15, false, bool>, mctlass::epilogue::threadblock::MacaMoeGemmEpilogueDirectStore<mctlass::gemm::GemmShape<128, 128, 128>, __maca_bfloat16, mctlass::layout::RowMajor, __maca_bfloat16, mctlass::layout::ColumnMajor, 1, mctlass::epilogue::thread::MacaLinearCombinationMoe<float, 2, float, __maca_bfloat16, (mctlass::epilogue::thread::ScaleType::ScaleBiasKind)11, false, (mctlass::FloatRoundStyle)2>, __maca_bfloat16, mctlass::layout::RowMajor, int, 1, 1, false, false, false, mctlassex::arch::Xc15, bool>, mctlass::gemm::threadblock::GemmBatchedIdentityThreadblockSwizzle, bool>::Params)",
+      30.91
+    ],
+    [
+      "void mctlass::Kernel<mctlass::gemm::kernel::MacaGemmMoe<mctlass::gemm::threadblock::MacaMoeMmaMultistage<mctlass::gemm::GemmShape<16, 128, 128>, mctlass::gemm::GemmShape<16, 32, 128>, __maca_bfloat16, mctlass::layout::RowMajor, __maca_bfloat16, mctlass::layout::ColumnMajor, int, mctlass::layout::RowMajor, 2, 1, false, false, false, mctlassex::arch::Xc15, false, bool>, mctlass::epilogue::threadblock::MacaMoeGemmEpilogueDirectStore<mctlass::gemm::GemmShape<16, 128, 128>, __maca_bfloat16, mctlass::layout::RowMajor, __maca_bfloat16, mctlass::layout::ColumnMajor, 1, mctlass::epilogue::thread::MacaLinearCombinationMoe<float, 2, float, __maca_bfloat16, (mctlass::epilogue::thread::ScaleType::ScaleBiasKind)11, false, (mctlass::FloatRoundStyle)2>, __maca_bfloat16, mctlass::layout::RowMajor, int, 2, 1, false, false, false, mctlassex::arch::Xc15, bool>, mctlass::gemm::threadblock::GemmBatchedIdentityThreadblockSwizzle, bool> >(mctlass::gemm::kernel::MacaGemmMoe<mctlass::gemm::threadblock::MacaMoeMmaMultistage<mctlass::gemm::GemmShape<16, 128, 128>, mctlass::gemm::GemmShape<16, 32, 128>, __maca_bfloat16, mctlass::layout::RowMajor, __maca_bfloat16, mctlass::layout::ColumnMajor, int, mctlass::layout::RowMajor, 2, 1, false, false, false, mctlassex::arch::Xc15, false, bool>, mctlass::epilogue::threadblock::MacaMoeGemmEpilogueDirectStore<mctlass::gemm::GemmShape<16, 128, 128>, __maca_bfloat16, mctlass::layout::RowMajor, __maca_bfloat16, mctlass::layout::ColumnMajor, 1, mctlass::epilogue::thread::MacaLinearCombinationMoe<float, 2, float, __maca_bfloat16, (mctlass::epilogue::thread::ScaleType::ScaleBiasKind)11, false, (mctlass::FloatRoundStyle)2>, __maca_bfloat16, mctlass::layout::RowMajor, int, 2, 1, false, false, false, mctlassex::arch::Xc15, bool>, mctlass::gemm::threadblock::GemmBatchedIdentityThreadblockSwizzle, bool>::Params)",
+      30.09
+    ],
+    [
+      "void b16gemvt_wave_kernel<128, 2, 8, int, float, __maca_bfloat16, __maca_bfloat16>(int, int, float, long long, __maca_bfloat16 const*, long long, int, long long, __maca_bfloat16 const*, long long, long long, float, long long, __maca_bfloat16*, long long, long long, int)",
+      29.37
+    ],
+    [
+      "void mctlass::Kernel<mctlass::gemm::kernel::MacaGemmMoe<mctlass::gemm::threadblock::MacaMoeMmaMultistage<mctlass::gemm::GemmShape<128, 128, 128>, mctlass::gemm::GemmShape<32, 128, 128>, __maca_bfloat16, mctlass::layout::RowMajor, __maca_bfloat16, mctlass::layout::ColumnMajor, int, mctlass::layout::RowMajor, 1, 1, true, false, false, mctlassex::arch::Xc15, false, bool>, mctlass::epilogue::threadblock::MacaMoeGemmEpilogueDirectStore<mctlass::gemm::GemmShape<128, 128, 128>, __maca_bfloat16, mctlass::layout::RowMajor, __maca_bfloat16, mctlass::layout::ColumnMajor, 1, mctlass::epilogue::thread::MacaLinearCombinationMoe<float, 2, float, __maca_bfloat16, (mctlass::epilogue::thread::ScaleType::ScaleBiasKind)11, true, (mctlass::FloatRoundStyle)2>, __maca_bfloat16, mctlass::layout::RowMajor, int, 1, 1, true, false, false, mctlassex::arch::Xc15, bool>, mctlass::gemm::threadblock::GemmBatchedIdentityThreadblockSwizzle, bool> >(mctlass::gemm::kernel::MacaGemmMoe<mctlass::gemm::threadblock::MacaMoeMmaMultistage<mctlass::gemm::GemmShape<128, 128, 128>, mctlass::gemm::GemmShape<32, 128, 128>, __maca_bfloat16, mctlass::layout::RowMajor, __maca_bfloat16, mctlass::layout::ColumnMajor, int, mctlass::layout::RowMajor, 1, 1, true, false, false, mctlassex::arch::Xc15, false, bool>, mctlass::epilogue::threadblock::MacaMoeGemmEpilogueDirectStore<mctlass::gemm::GemmShape<128, 128, 128>, __maca_bfloat16, mctlass::layout::RowMajor, __maca_bfloat16, mctlass::layout::ColumnMajor, 1, mctlass::epilogue::thread::MacaLinearCombinationMoe<float, 2, float, __maca_bfloat16, (mctlass::epilogue::thread::ScaleType::ScaleBiasKind)11, true, (mctlass::FloatRoundStyle)2>, __maca_bfloat16, mctlass::layout::RowMajor, int, 1, 1, true, false, false, mctlassex::arch::Xc15, bool>, mctlass::gemm::threadblock::GemmBatchedIdentityThreadblockSwizzle, bool>::Params)",
+      16.74
+    ],
+    [
+      "void mctlass::Kernel<mctlass::gemm::kernel::MacaGemmMoe<mctlass::gemm::threadblock::MacaMoeMmaMultistage<mctlass::gemm::GemmShape<16, 128, 128>, mctlass::gemm::GemmShape<16, 32, 128>, __maca_bfloat16, mctlass::layout::RowMajor, __maca_bfloat16, mctlass::layout::ColumnMajor, int, mctlass::layout::RowMajor, 2, 1, true, false, false, mctlassex::arch::Xc15, false, bool>, mctlass::epilogue::threadblock::MacaMoeGemmEpilogueDirectStore<mctlass::gemm::GemmShape<16, 128, 128>, __maca_bfloat16, mctlass::layout::RowMajor, __maca_bfloat16, mctlass::layout::ColumnMajor, 1, mctlass::epilogue::thread::MacaLinearCombinationMoe<float, 2, float, __maca_bfloat16, (mctlass::epilogue::thread::ScaleType::ScaleBiasKind)11, true, (mctlass::FloatRoundStyle)2>, __maca_bfloat16, mctlass::layout::RowMajor, int, 2, 1, true, false, false, mctlassex::arch::Xc15, bool>, mctlass::gemm::threadblock::GemmBatchedIdentityThreadblockSwizzle, bool> >(mctlass::gemm::kernel::MacaGemmMoe<mctlass::gemm::threadblock::MacaMoeMmaMultistage<mctlass::gemm::GemmShape<16, 128, 128>, mctlass::gemm::GemmShape<16, 32, 128>, __maca_bfloat16, mctlass::layout::RowMajor, __maca_bfloat16, mctlass::layout::ColumnMajor, int, mctlass::layout::RowMajor, 2, 1, true, false, false, mctlassex::arch::Xc15, false, bool>, mctlass::epilogue::threadblock::MacaMoeGemmEpilogueDirectStore<mctlass::gemm::GemmShape<16, 128, 128>, __maca_bfloat16, mctlass::layout::RowMajor, __maca_bfloat16, mctlass::layout::ColumnMajor, 1, mctlass::epilogue::thread::MacaLinearCombinationMoe<float, 2, float, __maca_bfloat16, (mctlass::epilogue::thread::ScaleType::ScaleBiasKind)11, true, (mctlass::FloatRoundStyle)2>, __maca_bfloat16, mctlass::layout::RowMajor, int, 2, 1, true, false, false, mctlassex::arch::Xc15, bool>, mctlass::gemm::threadblock::GemmBatchedIdentityThreadblockSwizzle, bool>::Params)",
+      15.26
+    ],
+    [
+      "mcblas__Mck_bf16gemm_tn_256x256x128_4m1n8k_512t_stage4_c600_bf16_bf16_fp32_sb_0",
+      14.17
+    ],
+    [
+      "void flash_fwd_splitkv_mla_kernel<Flash_fwd_kernel_traits<576, 64, 32, 8, true, true, mctlass::bfloat16_t, true, 512, 2, (KVcacheFormat)0, (KVcacheFormat)0>, false, false, true, false, true>(mcFlashAttn::Flash_fwd_mla_params, int)",
+      8.45
+    ],
+    [
+      "mcblas__Mck_bf16gemm_tn_256x128x128_4m1n8k_512t_stage4_c600_bf16_bf16_fp32_sb_0",
+      8.13
+    ],
+    [
+      "void flash_fwd_kernel<Flash_fwd_kernel_traits<192, 128, 64, 4, true, true, mctlass::bfloat16_t, 128, Flash_kernel_traits<192, 128, 64, 4, mctlass::bfloat16_t> >, false, true, false, false, false, false, true, false, false, 1, false, (Arch)1500>(mcFlashAttn::Flash_fwd_params, int, int)",
+      7.93
+    ],
+    [
+      "triton_poi_fused_mul_silu_slice_0",
+      5.86
+    ],
+    [
+      "void FusedAddRMSNormKernelMultiRow<8u, 4u, __maca_bfloat16, __maca_bfloat16, 64, true, false, false>(__maca_bfloat16*, __maca_bfloat16*, __maca_bfloat16 const*, unsigned int, unsigned int, unsigned int, unsigned int, float)",
+      5.79
+    ],
+    [
+      "void vllm::moe::moe_align_block_size_small_batch_expert_kernel<int, 256>(int const*, int*, int*, int*, int*, int, int, unsigned long, int, int, bool, int*)",
+      5.63
+    ],
+    [
+      "void b16gemvt_wave_kernel<128, 4, 8, int, float, __maca_bfloat16, __maca_bfloat16>(int, int, float, long long, __maca_bfloat16 const*, long long, int, long long, __maca_bfloat16 const*, long long, long long, float, long long, __maca_bfloat16*, long long, long long, int)",
+      5.59
+    ],
+    [
+      "void vllm::silu_and_mul_fast_kernel<c10::BFloat16, __maca_bfloat16, 8>(c10::BFloat16*, c10::BFloat16 const*, int, int)",
+      4.91
+    ],
+    [
+      "void flash_fwd_splitkv_mla_combine_kernel<Flash_fwd_kernel_traits<576, 64, 32, 8, true, true, mctlass::bfloat16_t, true, 512, 2, (KVcacheFormat)0, (KVcacheFormat)0>, 4, 5, true>(mcFlashAttn::Flash_fwd_mla_params)",
+      4.29
+    ]
+  ]
+}
