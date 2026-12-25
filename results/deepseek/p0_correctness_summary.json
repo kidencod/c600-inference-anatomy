@@ -1,0 +1,393 @@
+{
+  "experiment": "007",
+  "date": "2026-12-25",
+  "name": "P0 correctness gate for DeepSeek-V4-Flash-Base (TP8, FP8 MoE+Triton, eager)",
+  "setup": {
+    "model": "DeepSeek-V4-Flash-Base",
+    "gpu": "8x MetaX C600-A (TP8)",
+    "max_model_len": 2048,
+    "max_num_batched_tokens": 2048,
+    "enforce_eager": true,
+    "env": {
+      "VLLM_METAX_SUPPORTS_FP8": "1",
+      "MACA_VLLM_ENABLE_MCTLASS_FUSED_MOE": "0"
+    },
+    "code_patches": 0,
+    "startup": {
+      "weights_load_s": 86.06,
+      "model_loading_total_s": 89.52,
+      "kv_cache_tokens": 37099,
+      "moe_backend": "TRITON Fp8 MoE",
+      "dense_fp8": "MctlassFp8BlockScaledMMKernel",
+      "jit_warmup_s": 117.38
+    }
+  },
+  "e2e_single_stream": {
+    "zh_explain_gd": {
+      "output_text": "\r\n\r\n    梯度下降是一种",
+      "output_token_ids": [
+        204,
+        201,
+        204,
+        201,
+        290,
+        59563,
+        10778,
+        8332
+      ],
+      "finite": {
+        "n_logprobs": 8,
+        "non_finite": 0,
+        "min": -3.722022771835327,
+        "max": -0.0003868784988299012
+      },
+      "repeat_vs_seq": {
+        "len_a": 8,
+        "len_b": 8,
+        "same_len": true,
+        "token_positions": 8,
+        "same_token_positions": 8,
+        "token_agreement": 1.0,
+        "logprob_max_abs_diff": 0.0,
+        "logprob_mean_abs_diff": 0.0,
+        "top1_token_agreement": 1.0
+      },
+      "prefix_cache_vs_seq": {
+        "len_a": 8,
+        "len_b": 8,
+        "same_len": true,
+        "token_positions": 8,
+        "same_token_positions": 8,
+        "token_agreement": 1.0,
+        "logprob_max_abs_diff": 0.0,
+        "logprob_mean_abs_diff": 0.0,
+        "top1_token_agreement": 1.0
+      },
+      "concurrent_batch_vs_seq": {
+        "len_a": 8,
+        "len_b": 8,
+        "same_len": true,
+        "token_positions": 8,
+        "same_token_positions": 8,
+        "token_agreement": 1.0,
+        "logprob_max_abs_diff": 0.22300314903259277,
+        "logprob_mean_abs_diff": 0.04781706260837382,
+        "top1_token_agreement": 1.0
+      }
+    },
+    "en_math": {
+      "output_text": " 391\nWhat is 17 *",
+      "output_token_ids": [
+        223,
+        23005,
+        201,
+        3085,
+        344,
+        223,
+        1002,
+        982
+      ],
+      "finite": {
+        "n_logprobs": 8,
+        "non_finite": 0,
+        "min": -3.760470390319824,
+        "max": -0.03657704219222069
+      },
+      "concurrent_batch_vs_seq": {
+        "len_a": 8,
+        "len_b": 8,
+        "same_len": true,
+        "token_positions": 8,
+        "same_token_positions": 8,
+        "token_agreement": 1.0,
+        "logprob_max_abs_diff": 0.07524991035461426,
+        "logprob_mean_abs_diff": 0.02966253226622939,
+        "top1_token_agreement": 1.0
+      }
+    },
+    "code_square": {
+      "output_text": " The function should take an integer as input",
+      "output_token_ids": [
+        455,
+        2019,
+        1531,
+        2188,
+        411,
+        9132,
+        412,
+        4346
+      ],
+      "finite": {
+        "n_logprobs": 8,
+        "non_finite": 0,
+        "min": -1.6289660930633545,
+        "max": -0.030170373618602753
+      },
+      "concurrent_batch_vs_seq": {
+        "len_a": 8,
+        "len_b": 8,
+        "same_len": true,
+        "token_positions": 8,
+        "same_token_positions": 8,
+        "token_agreement": 1.0,
+        "logprob_max_abs_diff": 0.07669684290885925,
+        "logprob_mean_abs_diff": 0.037603870732709765,
+        "top1_token_agreement": 1.0
+      }
+    },
+    "zh_weekday": {
+      "output_text": "再过 100 天呢？再过",
+      "output_token_ids": [
+        97003,
+        223,
+        1457,
+        223,
+        954,
+        3159,
+        1148,
+        97003
+      ],
+      "finite": {
+        "n_logprobs": 8,
+        "non_finite": 0,
+        "min": -2.025440216064453,
+        "max": -0.014495190232992172
+      },
+      "concurrent_batch_vs_seq": {
+        "len_a": 8,
+        "len_b": 8,
+        "same_len": true,
+        "token_positions": 8,
+        "same_token_positions": 8,
+        "token_agreement": 1.0,
+        "logprob_max_abs_diff": 0.16214942932128906,
+        "logprob_mean_abs_diff": 0.0439639245159924,
+        "top1_token_agreement": 1.0
+      }
+    },
+    "en_dehydration": {
+      "output_text": " (p. 2)\n\n2.",
+      "output_token_ids": [
+        343,
+        82,
+        16,
+        223,
+        20,
+        868,
+        20,
+        16
+      ],
+      "finite": {
+        "n_logprobs": 8,
+        "non_finite": 0,
+        "min": -5.981268405914307,
+        "max": -0.0471765398979187
+      },
+      "concurrent_batch_vs_seq": {
+        "len_a": 8,
+        "len_b": 8,
+        "same_len": true,
+        "token_positions": 8,
+        "same_token_positions": 4,
+        "token_agreement": 0.5,
+        "logprob_max_abs_diff": 2.173450380563736,
+        "logprob_mean_abs_diff": 0.47725166054442525,
+        "top1_token_agreement": 0.5
+      }
+    }
+  },
+  "e2e_concurrent_identical_vs_seq": {
+    "zh_explain_gd": [
+      {
+        "len_a": 8,
+        "len_b": 8,
+        "same_len": true,
+        "token_positions": 8,
+        "same_token_positions": 8,
+        "token_agreement": 1.0,
+        "logprob_max_abs_diff": 0.10951894521713257,
+        "logprob_mean_abs_diff": 0.031467642955249175,
+        "top1_token_agreement": 1.0
+      },
+      {
+        "len_a": 8,
+        "len_b": 8,
+        "same_len": true,
+        "token_positions": 8,
+        "same_token_positions": 8,
+        "token_agreement": 1.0,
+        "logprob_max_abs_diff": 0.18493127822875977,
+        "logprob_mean_abs_diff": 0.05578936201345641,
+        "top1_token_agreement": 1.0
+      },
+      {
+        "len_a": 8,
+        "len_b": 8,
+        "same_len": true,
+        "token_positions": 8,
+        "same_token_positions": 8,
+        "token_agreement": 1.0,
+        "logprob_max_abs_diff": 0.18493127822875977,
+        "logprob_mean_abs_diff": 0.05578936201345641,
+        "top1_token_agreement": 1.0
+      },
+      {
+        "len_a": 8,
+        "len_b": 8,
+        "same_len": true,
+        "token_positions": 8,
+        "same_token_positions": 8,
+        "token_agreement": 1.0,
+        "logprob_max_abs_diff": 0.19417977333068848,
+        "logprob_mean_abs_diff": 0.06783763237399398,
+        "top1_token_agreement": 1.0
+      }
+    ]
+  },
+  "dense_fp8_kernel_check": {
+    "cases": [
+      {
+        "tensor": "layers.0.attn.wq_a",
+        "M": 1,
+        "N": 1024,
+        "K": 4096,
+        "out_dtype": "torch.bfloat16",
+        "deterministic": true,
+        "max_abs_err": 0.007760763168334961,
+        "mean_abs_err": 0.0008820885559543967,
+        "rel_l2_err": 0.0016606952995061874,
+        "cosine": 0.9999988079071045,
+        "ref_bf16_cast_rel_l2": 0.0016606952995061874,
+        "out_abs_mean": 0.6285468935966492,
+        "ref_abs_mean": 0.6286114454269409
+      },
+      {
+        "tensor": "layers.0.attn.wq_a",
+        "M": 16,
+        "N": 1024,
+        "K": 4096,
+        "out_dtype": "torch.bfloat16",
+        "deterministic": true,
+        "max_abs_err": 0.007757902145385742,
+        "mean_abs_err": 0.0008776892209425569,
+        "rel_l2_err": 0.0016421916661784053,
+        "cosine": 1.0000003576278687,
+        "ref_bf16_cast_rel_l2": 0.0016421916661784053,
+        "out_abs_mean": 0.6263934373855591,
+        "ref_abs_mean": 0.6263875961303711
+      },
+      {
+        "tensor": "layers.0.attn.wq_a",
+        "M": 128,
+        "N": 1024,
+        "K": 4096,
+        "out_dtype": "torch.bfloat16",
+        "deterministic": true,
+        "max_abs_err": 0.00780940055847168,
+        "mean_abs_err": 0.0008764716912992299,
+        "rel_l2_err": 0.0016525331884622574,
+        "cosine": 0.9999972581863403,
+        "ref_bf16_cast_rel_l2": 0.0016525330720469356,
+        "out_abs_mean": 0.62275630235672,
+        "ref_abs_mean": 0.6227604746818542
+      },
+      {
+        "tensor": "layers.0.attn.wq_b",
+        "M": 1,
+        "N": 32768,
+        "K": 1024,
+        "out_dtype": "torch.bfloat16",
+        "deterministic": true,
+        "max_abs_err": 0.006319284439086914,
+        "mean_abs_err": 0.0004416526935528964,
+        "rel_l2_err": 0.001656090491451323,
+        "cosine": 1.000001311302185,
+        "ref_bf16_cast_rel_l2": 0.001656090491451323,
+        "out_abs_mean": 0.3133760690689087,
+        "ref_abs_mean": 0.31337636709213257
+      },
+      {
+        "tensor": "layers.0.attn.wq_b",
+        "M": 16,
+        "N": 32768,
+        "K": 1024,
+        "out_dtype": "torch.bfloat16",
+        "deterministic": true,
+        "max_abs_err": 0.00758814811706543,
+        "mean_abs_err": 0.00044091587187722325,
+        "rel_l2_err": 0.0016593077452853322,
+        "cosine": 0.9999823570251465,
+        "ref_bf16_cast_rel_l2": 0.0016593076288700104,
+        "out_abs_mean": 0.3130239248275757,
+        "ref_abs_mean": 0.31302526593208313
+      },
+      {
+        "tensor": "layers.0.attn.wq_b",
+        "M": 128,
+        "N": 32768,
+        "K": 1024,
+        "out_dtype": "torch.bfloat16",
+        "deterministic": true,
+        "max_abs_err": 0.0078122615814208984,
+        "mean_abs_err": 0.0004381170147098601,
+        "rel_l2_err": 0.001659694011323154,
+        "cosine": 1.0000754594802856,
+        "ref_bf16_cast_rel_l2": 0.001659694011323154,
+        "out_abs_mean": 0.31087443232536316,
+        "ref_abs_mean": 0.3108752965927124
+      }
+    ]
+  },
+  "moe_fp8_kernel_check": {
+    "cases": [
+      {
+        "M": 1,
+        "E": 4,
+        "K": 1024,
+        "inter": 256,
+        "topk": 2,
+        "max_abs_err": 0.00131186842918396,
+        "mean_abs_err": 0.0003121238260064274,
+        "rel_l2_err": 0.019379552453756332,
+        "cosine": 0.9998128414154053,
+        "out_abs_mean": 0.01637326180934906,
+        "ref_abs_mean": 0.016403986141085625
+      },
+      {
+        "M": 8,
+        "E": 4,
+        "K": 1024,
+        "inter": 256,
+        "topk": 2,
+        "max_abs_err": 0.0016459301114082336,
+        "mean_abs_err": 0.00029923953115940094,
+        "rel_l2_err": 0.024899283424019814,
+        "cosine": 0.9996912479400635,
+        "out_abs_mean": 0.012119217775762081,
+        "ref_abs_mean": 0.012109332717955112
+      },
+      {
+        "M": 32,
+        "E": 4,
+        "K": 1024,
+        "inter": 256,
+        "topk": 2,
+        "max_abs_err": 0.002088489942252636,
+        "mean_abs_err": 0.0002826770069077611,
+        "rel_l2_err": 0.023813452571630478,
+        "cosine": 0.9997186660766602,
+        "out_abs_mean": 0.011873837560415268,
+        "ref_abs_mean": 0.011874374933540821
+      }
+    ]
+  },
+  "verdict": {
+    "repeatability_single_stream": "PASS (repeat and prefix-cache-hit: token agreement 1.0, max |Δlogprob| 0.0)",
+    "dense_fp8_kernel": "PASS (det=True; rel_l2 ~1.66e-3 equal to BF16 output cast floor; cosine ~1.0)",
+    "moe_fp8_kernel": "PASS with caveat (Triton FP8 MoE vs dequant FP32 reference: rel_l2 1.9–2.5%, cosine >=0.99969; reference activation-quant rounding likely contributes; threshold TBD)",
+    "sanity_finite_logprobs": "PASS (0 NaN/Inf; base model raw continuation; some odd continuations because Base model is not instruct-tuned)",
+    "batch_invariance": "WARN (concurrent vs sequential: 4/5 prompts 8/8 token match with max |Δlogprob| 0.075–0.223; 1/5 prompt near-tie flip 4/8 tokens at step4 where logprob ≈ -5.98 vs -6.01; identical prompt x4 concurrent matches 8/8 tokens but max |Δlogprob| up to 0.194)",
+    "full_bf16_e2e_golden": "DEFERRED (P0-D optional: BF16 checkpoint 544 GiB on TP16, ~30+ min load; not run)"
+  },
+  "notes": "All raw requests/logs in private/; scripts bench/p0_check.py, bench/p0_dense_kernel_check.py, bench/p0_moe_kernel_check.py; P0 conditional pass for P1."
+}

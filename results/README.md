@@ -2,6 +2,7 @@
 
 - `atlas/`：微基准结果（汇总 CSV/JSON + 图）
 - `deepseek/`：端到端性能结果（汇总）
+  - `p0_correctness_summary.json`（实验 007，P0 正确性门禁：E2E 一致性 + dense/MoE kernel 数值对拍）
   - `v4_l4_fp8_bringup_summary.json`（实验 005，V4-Flash-Base-L4 FP8 路径 bring-up，仅功能验证）
   - `v4_base_tp8_summary.json`（实验 006，完整 V4-Flash-Base TP8 首轮 no-prof 基线）
   - `v4_base_profile_rank0_summary.json` / `v4_base_profile_rank0_top15_kernels.csv`（实验 006，诊断 torch trace rank0 汇总）
