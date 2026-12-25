@@ -1,0 +1,102 @@
+{
+  "experiment": "006",
+  "date": "2026-12-25",
+  "model": "DeepSeek-V4-Flash-Base",
+  "architecture": "DeepseekV4ForCausalLM",
+  "weights_gib": 274.5,
+  "layers": 43,
+  "hidden_size": 4096,
+  "experts": 256,
+  "topk": 6,
+  "dense_quant": "FP8 block128",
+  "expert_dtype": "fp8",
+  "gpu": "8x MetaX C600-A (TP8)",
+  "max_model_len": 8192,
+  "gpu_memory_utilization": 0.85,
+  "env": {
+    "VLLM_METAX_SUPPORTS_FP8": "1",
+    "MACA_VLLM_ENABLE_MCTLASS_FUSED_MOE": "0"
+  },
+  "code_patches": 0,
+  "startup": {
+    "weights_load_s": 954.05,
+    "model_loading_total_s": 958.3,
+    "model_memory_gib": 34.91,
+    "moe_backend": "TRITON Fp8 MoE (default config; tuned config missing for H=4096,E=256,N=256)",
+    "dense_fp8": "MctlassFp8BlockScaledMMKernel",
+    "graph_capture_piecewise_s": 170,
+    "graph_capture_full_s": 143,
+    "jit_warmup_s": 52.9,
+    "kv_cache_tokens": 33408,
+    "max_concurrency_at_8192": 4.08,
+    "total_startup_wall_min": 26.6
+  },
+  "no_prof": {
+    "smoke_first_i64_o16_c1": {
+      "ok": 1,
+      "ttft_ms": 2510,
+      "tpot_ms": 521.7,
+      "latency_s": 10.335,
+      "out_tok_s": 1.55
+    },
+    "warm_i64_o16_c1": {
+      "requests": 4,
+      "ok": 4,
+      "ttft_ms": 767.4,
+      "tpot_ms": 521.3,
+      "out_tok_s": 1.86,
+      "wall_s": 34.34
+    },
+    "concurrency_scan_i64_o16": {
+      "c1": {
+        "ok": 4,
+        "ttft_ms": 767.4,
+        "tpot_ms": 521.3,
+        "out_tok_s": 1.86,
+        "wall_s": 34.34
+      },
+      "c2": {
+        "ok": 4,
+        "ttft_ms": 1075.0,
+        "tpot_ms": 533.0,
+        "out_tok_s": 3.4,
+        "wall_s": 18.83
+      },
+      "c4": {
+        "ok": 4,
+        "ttft_ms": 2077.9,
+        "tpot_ms": 558.2,
+        "out_tok_s": 6.12,
+        "wall_s": 10.46
+      },
+      "c8": {
+        "ok": 8,
+        "ttft_ms": 2536.1,
+        "tpot_ms": 608.2,
+        "out_tok_s": 10.97,
+        "wall_s": 11.67
+      }
+    },
+    "context_scan_i_o8_c1": {
+      "requests": 2,
+      "i512": {
+        "ok": 2,
+        "ttft_ms": 1699.7,
+        "tpot_ms": 521.6,
+        "out_tok_s": 1.49
+      },
+      "i2048": {
+        "ok": 2,
+        "ttft_ms": 5376.3,
+        "tpot_ms": 524.7,
+        "out_tok_s": 0.88
+      },
+      "i8000": {
+        "ok": 2,
+        "ttft_ms": 13004.7,
+        "tpot_ms": 521.4,
+        "out_tok_s": 0.48
+      }
+    }
+  }
+}

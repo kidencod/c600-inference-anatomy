@@ -15,6 +15,7 @@
 | 003 | 2026-12-25 上午 | 16 卡空闲时段 V4.1 bring-up | done（无数字；4 个兼容点+MoE 阻塞） | TP16 Engram 失败→TP8；patch sparse_swa 导入/KV int8/deep_gemm 参数后至 graph capture；MXFP4 MoE MCTLASS 失败 | 见文件 |
 | 004 | 2026-12-25 下午 | DeepSeek-V2-Lite-Chat 单卡 TP1 基线 + profile | done（初步基线，未 ABBA） | 0.33.0 镜像零补丁跑通 MLA+64-expert MoE；c=1 105 tok/s、c=16 559 tok/s；decode 主要是 MoE grouped GEMM 36% + dense GEMV 36% | 见文件 |
 | 005 | 2026-12-25 下午 | V4 FP8 路径验证（V4-Flash-Base-L4, TP1） | done（仅 bring-up/功能） | V4 FP8 专家模型加 `VLLM_METAX_SUPPORTS_FP8=1` + `MACA_VLLM_ENABLE_MCTLASS_FUSED_MOE=0` 可零补丁启动/推理；DSpark/V4.1 为 MXFP4 experts，仍阻塞 | 见文件 |
+| 006 | 2026-12-25 下午 | 完整 DeepSeek-V4-Flash-Base TP8 跑通与首轮基线 | done（功能+初步基线+诊断 trace；性能未调优） | 26.6 min 启动，34.91 GiB/卡，KV 33.4k tokens；约 521 ms/token（1.9 tok/s）；trace 显示 dense FP8 MCTLASS blockwise GEMM 占 83%，MoE 8.6%，sparse MLA 0.3% | 见文件 |
 
 ## 状态约定
 
