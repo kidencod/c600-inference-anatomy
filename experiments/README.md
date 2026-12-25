@@ -14,6 +14,7 @@
 | 002 | 2026-12-24 晚 | 0.33.0 镜像验证 + V4.1 加载阻塞 | done（无性能数字） | 0.33.0 支持 V41；V4.1 FP4/FP8 权重加载在 TP8 上 46 分钟无进展；期间 8-16 卡被其他任务占用 | 见文件 |
 | 003 | 2026-12-25 上午 | 16 卡空闲时段 V4.1 bring-up | done（无数字；4 个兼容点+MoE 阻塞） | TP16 Engram 失败→TP8；patch sparse_swa 导入/KV int8/deep_gemm 参数后至 graph capture；MXFP4 MoE MCTLASS 失败 | 见文件 |
 | 004 | 2026-12-25 下午 | DeepSeek-V2-Lite-Chat 单卡 TP1 基线 + profile | done（初步基线，未 ABBA） | 0.33.0 镜像零补丁跑通 MLA+64-expert MoE；c=1 105 tok/s、c=16 559 tok/s；decode 主要是 MoE grouped GEMM 36% + dense GEMV 36% | 见文件 |
+| 005 | 2026-12-25 下午 | V4 FP8 路径验证（V4-Flash-Base-L4, TP1） | done（仅 bring-up/功能） | V4 FP8 专家模型加 `VLLM_METAX_SUPPORTS_FP8=1` + `MACA_VLLM_ENABLE_MCTLASS_FUSED_MOE=0` 可零补丁启动/推理；DSpark/V4.1 为 MXFP4 experts，仍阻塞 | 见文件 |
 
 ## 状态约定
 

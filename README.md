@@ -95,6 +95,7 @@ c600-inference-anatomy/
 - 2026-12-24 晚：换用 0.33.0 镜像（已验证支持 `DeepseekV41ForCausalLM`）后，V4.1-Flash-1214 在 TP8 空闲卡上加载 shards 100% 后卡在权重后处理 46 分钟未 ready；同期 8–16 卡被其他任务占用；无性能数字。详见 [experiments/002_night_v41_load_blocker.md](experiments/002_night_v41_load_blocker.md)。
 - 2026-12-25 上午（16 卡空闲）：V4.1 TP16 因 Engram 24 heads 不可整除失败，TP8 可让模型加载并走到 KV/graph 阶段（需容器内绕过 sparse_swa 导入、KV int8 选择、deep_gemm 参数 3 处兼容）；最终阻塞于 MXFP4 MoE MCTLASS 路径（kernel_m=0 / token_ids=None / OOM），fallback V4-Flash-DSpark 亦在 `moe_align_block_size` OOM；无性能数字。详见 [experiments/003_v41_bringup_20261225.md](experiments/003_v41_bringup_20261225.md)。
 - 2026-12-25 下午（成熟小模型先跑通）：`DeepSeek-V2-Lite-Chat`（BF16 29.26 GiB，27 层，64 routed experts top-6）在 0.33.0 镜像单卡 TP1 **零补丁**跑通 MLA + TRITON unquantized MoE，KV 1,032,000 tokens。no-prof 初步基线：c=1 decode ~9.1 ms/token（输出 105 tok/s），c=16 聚合 559 tok/s；TTFT 512→32k 为 38→2023 ms。torch profiler（仅定位）显示 decode 主导 kernel 时间为 MoE grouped GEMM 36% + dense GEMV 36%，MoE routing 8.8%，attention 6.6%。详见 [experiments/004_v2lite_tp1.md](experiments/004_v2lite_tp1.md)。
+- 2026-12-25 下午（V4 FP8 路径验证）：`DSpark`/`V4-Flash`/`0731` 都是 `expert_dtype=fp4`（与 V4.1 同样卡 MXFP4 MoE）；`V4-Flash-Base`（274.5 GiB）和 4 层验证模型 `V4-Flash-Base-L4`（34.7 GiB）是 `expert_dtype=fp8`。L4 在 TP1 上加 `VLLM_METAX_SUPPORTS_FP8=1` + `MACA_VLLM_ENABLE_MCTLASS_FUSED_MOE=0` **零代码补丁**启动并成功返回请求（仅功能，不作性能结论）；完整 Base 待跑。详见 [experiments/005_v4_fp8_bringup_l4.md](experiments/005_v4_fp8_bringup_l4.md)。
 
 ## 模型选择（摘要）
 

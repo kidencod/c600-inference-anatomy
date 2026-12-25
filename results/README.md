@@ -2,6 +2,7 @@
 
 - `atlas/`：微基准结果（汇总 CSV/JSON + 图）
 - `deepseek/`：端到端性能结果（汇总）
+  - `v4_l4_fp8_bringup_summary.json`（实验 005，V4-Flash-Base-L4 FP8 路径 bring-up，仅功能验证）
   - `v2lite_tp1_summary.json`（实验 004，DeepSeek-V2-Lite-Chat TP1 no-prof 基线）
   - `v2lite_profile_summary.json` / `v2lite_profile_top25_kernels.csv`（实验 004，prefill 主导 torch trace 的 kernel 分类汇总）
   - `v2lite_profile_decode_summary.json` / `v2lite_profile_decode_top15_kernels.csv`（实验 004，decode 主导 trace 汇总）

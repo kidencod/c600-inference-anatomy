@@ -1,0 +1,35 @@
+{
+  "experiment": "005",
+  "date": "2026-12-25",
+  "model": "DeepSeek-V4-Flash-Base-L4",
+  "model_size_gib": 34.7,
+  "architecture": "DeepseekV4ForCausalLM",
+  "layers": 4,
+  "hidden_size": 4096,
+  "routed_experts": 256,
+  "topk": 6,
+  "quant": "dense fp8 block128 + expert_dtype=fp8",
+  "gpu": "1x MetaX C600-A (TP1)",
+  "env": {"VLLM_METAX_SUPPORTS_FP8": "1", "MACA_VLLM_ENABLE_MCTLASS_FUSED_MOE": "0"},
+  "code_patches": 0,
+  "startup": {
+    "cold_load_s": 185.72,
+    "warm_load_s": 93.09,
+    "model_memory_gib": 27.05,
+    "moe_backend": "TRITON Fp8 MoE",
+    "dense_fp8": "MctlassFp8BlockScaledMMKernel",
+    "graph_capture_s": 107,
+    "jit_warmup_s": 48.16,
+    "kv_cache_tokens": 961417,
+    "max_model_len": 4096
+  },
+  "smoke_no_prof": {
+    "input_len": 64,
+    "output_len": 16,
+    "concurrency": 1,
+    "first_request": {"ok": 1, "ttft_ms": 1844.4, "tpot_ms": 109.75, "latency_s": 3.49},
+    "warm_3_requests": {"ok": 3, "ttft_median_ms": 159.1, "tpot_median_ms": 109.73, "latency_median_s": 1.805}
+  },
+  "blocked_at_default_env": "AssertionError: fp8_w8a8 FusedMoeGEMM.get_kernel_m kernel_m must greater than zero (maybe_override_stage_block_size_m)",
+  "notes": "Functional bring-up only; L4 is a 4-layer test checkpoint, default MoE config (no H=4096 tuned config), MCTLASS disabled. No performance conclusion. DSpark/V4-Flash/V4.1 use expert_dtype=fp4 and remain blocked by MXFP4 MCTLASS."
+}
