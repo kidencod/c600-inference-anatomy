@@ -93,6 +93,7 @@ c600-inference-anatomy/
 
 - 2026-12-24：首次上机完成 G0 环境采集（16×C600-A，72GiB/卡；vLLM-metax 0.27.0 / MACA 3.10.0.15）。**当前阻塞**：镜像仅支持 `DeepseekV4ForCausalLM`，不支持 `DeepseekV41ForCausalLM`，V4.1 模型尚未加载；详见 [experiments/001_env_g0.md](experiments/001_env_g0.md)。
 - 2026-12-24 晚：换用 0.33.0 镜像（已验证支持 `DeepseekV41ForCausalLM`）后，V4.1-Flash-1214 在 TP8 空闲卡上加载 shards 100% 后卡在权重后处理 46 分钟未 ready；同期 8–16 卡被其他任务占用；无性能数字。详见 [experiments/002_night_v41_load_blocker.md](experiments/002_night_v41_load_blocker.md)。
+- 2026-12-25 上午（16 卡空闲）：V4.1 TP16 因 Engram 24 heads 不可整除失败，TP8 可让模型加载并走到 KV/graph 阶段（需容器内绕过 sparse_swa 导入、KV int8 选择、deep_gemm 参数 3 处兼容）；最终阻塞于 MXFP4 MoE MCTLASS 路径（kernel_m=0 / token_ids=None / OOM），fallback V4-Flash-DSpark 亦在 `moe_align_block_size` OOM；无性能数字。详见 [experiments/003_v41_bringup_20261225.md](experiments/003_v41_bringup_20261225.md)。
 
 ## 模型选择（摘要）
 

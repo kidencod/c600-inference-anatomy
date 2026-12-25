@@ -106,3 +106,11 @@ python scripts/remote_sync.py exec --cmd "docker exec -it -w <workspace>/c600-in
 - 需要 `VLLM_METAX_SUPPORTS_FP8=1` 才能通过 FP8 量化的 device capability 检查（C600-A 报告 capability 8.6；镜像默认阈值为 >=8.9）。
 - `DeepSeek-V4.1-Flash-1214`（475.25 GiB / 48 shards）在 8 个空闲逻辑卡上 TP8 加载：shards 100% 于 2m12s 完成，之后权重后处理 >46 分钟无新日志/未 ready（worker PSS 约 59.7GiB/进程，GPU 显存停在 ~40.68GiB/卡）；终止。详见 `experiments/002_night_v41_load_blocker.md`。
 - 该时段节点上存在其他任务占用 GPU（20:10 占 8 逻辑卡，21:00 占满 16 卡，均为 `sglang::schedul`），本任务未触碰；安装包和容器环境采集成功（`docs/env/20261224_2_env.txt` 本地私有，不入库）。
+
+
+## 8. 2026-12-25 上午（16 卡空闲）
+
+- 节点 16×C600-A 全部空闲，重新启动 0.33.0 镜像容器。
+- V4.1 在 TP16 失败（`Engram sharding leaves ranks without hash heads: 24 heads over 16 shards`）；TP8 可用（24/8）。
+- 容器内依次绕过：上游 sparse_swa 导入、KV dtype 自动选择 int8、deep_gemm `clean_logits` 关键字不匹配；到达 graph capture/KV warmup。
+- 最终阻塞于 MXFP4 MoE：MCTLASS `cutlass_moe_mm_mxfp4_w4a16_get_kernel_m` 返回 0（assert）或关闭 env 后 `token_ids=None`；跳过 override 则 `moe_align_block_size` 试图分配 ~1.7TiB（sorted_ids 长度异常）。`DeepSeek-V4-Flash-DSpark`（155.43 GiB）冷加载约 30 分钟后同样在 `moe_align_block_size` OOM（尝试分配 1009 GiB）。无推理输出/性能数字。详见 `experiments/003_v41_bringup_20261225.md`。
